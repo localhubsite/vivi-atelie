@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vivi Ateli&ecirc; | Conserto de Roupas &amp; Acess&oacute;rios</title>
+    <meta name="description" content="Vivi Ateli&ecirc; - Conserto de roupas, acess&oacute;rios de cabelo, faixinhas para beb&ecirc; e vestidos infantis tem&aacute;ticos. Enviamos para todo o Brasil!">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --rose: #d4607a;
+            --rose-lt: #eda8b8;
+            --rose-dk: #a33a55;
+            --rose-bg: #fdf0f3;
+            --blush: #fae4ea;
+            --warm: #f7dce4;
+            --charcoal: #231820;
+            --muted: #7b5565;
+            --border: rgba(212,96,122,0.15);
+            --white: #ffffff;
+            --cream: #fdfaf9;
+            --whatsapp: #25D366;
+            --fd: 'Cormorant Garamond', serif;
+            --fb: 'Plus Jakarta Sans', sans-serif;
+            --nav-h: 72px;
+            --radius: 16px;
+            --shadow: 0 4px 24px rgba(212,96,122,0.10);
+            --shadow-lg: 0 12px 48px rgba(212,96,122,0.15);
+            --transition: .3s cubic-bezier(.4,0,.2,1);
+        }
+
+        *{margin:0;padding:0;box-sizing:border-box}
+        html{scroll-behavior:smooth;scroll-padding-top:var(--nav-h)}
+        body{font-family:var(--fb);background:var(--cream);color:var(--charcoal);line-height:1.6;overflow-x:hidden}
+        h1,h2,h3,h4{font-family:var(--fd)}
+        a{text-decoration:none;color:inherit}
+        img{max-width:100%;display:block}
+
+        @keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+        @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+        @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+        .fade-up{opacity:0;transform:translateY(30px);transition:opacity .6s ease,transform .6s ease}
+        .fade-up.visible{opacity:1;transform:translateY(0)}
+
+        /* NAV */
+        .nav{position:fixed;top:0;left:0;right:0;height:var(--nav-h);background:rgba(253,250,249,0.92);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);z-index:1000;display:flex;align-items:center;justify-content:space-between;padding:0 5%;transition:var(--transition)}
+        .nav.scrolled{box-shadow:0 2px 20px rgba(212,96,122,0.1)}
+        .nav-logo{font-family:var(--fd);font-size:1.6rem;font-style:italic;color:var(--rose-dk);display:flex;align-items:center;gap:8px}
+        .nav-logo span{font-size:1.2rem}
+        .nav-links{display:flex;align-items:center;gap:32px;list-style:none}
+        .nav-links a{font-size:.85rem;font-weight:500;color:var(--charcoal);transition:var(--transition);position:relative}
+        .nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;background:var(--rose);transition:var(--transition)}
+        .nav-links a:hover{color:var(--rose)}
+        .nav-links a:hover::after{width:100%}
+        .nav-cta{background:var(--whatsapp);color:#fff!important;padding:10px 24px;border-radius:50px;font-weight:600;font-size:.82rem;display:flex;align-items:center;gap:8px;transition:var(--transition)}
+        .nav-cta:hover{transform:translateY(-2px);box-shadow:0 4px 16px rgba(37,211,102,0.3)}
+        .nav-cta::after{display:none!important}
+        .mobile-toggle{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:8px}
+        .mobile-toggle span{width:24px;height:2px;background:var(--charcoal);border-radius:2px;transition:var(--transition)}
+
+        /* HERO */
+        .hero{min-height:100vh;display:flex;align-items:center;padding:calc(var(--nav-h) + 40px) 5% 60px;background:linear-gradient(135deg,var(--rose-bg) 0%,var(--cream) 50%,var(--blush) 100%);position:relative;overflow:hidden}
+        .hero::before{content:'';position:absolute;top:-50%;right:-20%;width:600px;height:600px;background:radial-gradient(circle,rgba(212,96,122,0.08) 0%,transparent 70%);border-radius:50%}
+        .hero-content{max-width:600px;z-index:1;animation:fadeUp .8s ease}
+        .hero-badge{display:inline-flex;align-items:center;gap:8px;background:var(--white);border:1px solid var(--border);padding:8px 20px;border-radius:50px;font-size:.78rem;font-weight:500;color:var(--rose);margin-bottom:24px;box-shadow:var(--shadow)}
+        .hero h1{font-size:clamp(2.2rem,5vw,3.4rem);line-height:1.15;color:var(--charcoal);margin-bottom:20px}
+        .hero h1 em{color:var(--rose);font-style:italic}
+        .hero p{font-size:1.05rem;color:var(--muted);margin-bottom:36px;max-width:480px}
+        .hero-ctas{display:flex;gap:16px;flex-wrap:wrap}
+        .btn-primary{background:var(--rose);color:#fff;padding:14px 32px;border-radius:50px;font-weight:600;font-size:.92rem;display:inline-flex;align-items:center;gap:8px;transition:var(--transition);border:none;cursor:pointer;font-family:var(--fb)}
+        .btn-primary:hover{background:var(--rose-dk);transform:translateY(-2px);box-shadow:0 8px 24px rgba(212,96,122,0.3)}
+        .btn-secondary{background:transparent;color:var(--rose);padding:14px 32px;border-radius:50px;font-weight:600;font-size:.92rem;display:inline-flex;align-items:center;gap:8px;border:2px solid var(--rose);transition:var(--transition);cursor:pointer;font-family:var(--fb)}
+        .btn-secondary:hover{background:var(--rose-bg);transform:translateY(-2px)}
+        .hero-visual{position:absolute;right:5%;top:50%;transform:translateY(-50%);z-index:1}
+        .hero-emoji{font-size:12rem;animation:float 4s ease-in-out infinite;filter:drop-shadow(0 20px 40px rgba(212,96,122,0.15))}
+
+        /* SECTIONS */
+        .section{padding:100px 5%}
+        .section-header{text-align:center;margin-bottom:60px}
+        .section-header h2{font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:12px;color:var(--charcoal)}
+        .section-header h2 em{color:var(--rose);font-style:italic}
+        .section-header p{font-size:1rem;color:var(--muted);max-width:560px;margin:0 auto}
+        .section-label{display:inline-block;font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:2px;color:var(--rose);margin-bottom:8px}
+
+        /* SERVICES */
+        .services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;max-width:1100px;margin:0 auto}
+        .service-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:36px 28px;text-align:center;transition:var(--transition)}
+        .service-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);border-color:var(--rose)}
+        .service-icon{font-size:2.8rem;margin-bottom:16px;display:block}
+        .service-card h3{font-size:1.15rem;margin-bottom:10px}
+        .service-card p{font-size:.88rem;color:var(--muted);line-height:1.6}
+
+        /* CATALOG */
+        .catalog-filters{display:flex;justify-content:center;gap:12px;margin-bottom:40px;flex-wrap:wrap}
+        .filter-btn{padding:10px 24px;border-radius:50px;border:1.5px solid var(--border);background:var(--white);font-family:var(--fb);font-size:.82rem;font-weight:500;color:var(--muted);cursor:pointer;transition:var(--transition)}
+        .filter-btn:hover,.filter-btn.active{border-color:var(--rose);color:var(--rose);background:var(--rose-bg)}
+        .catalog-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:24px;max-width:1200px;margin:0 auto}
+        .product-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;transition:var(--transition);cursor:pointer}
+        .product-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg)}
+        .product-img{height:220px;background:var(--blush);display:flex;align-items:center;justify-content:center;font-size:4rem;position:relative}
+        .product-img .tag{position:absolute;top:12px;left:12px;background:var(--rose);color:#fff;font-size:.68rem;font-weight:600;padding:4px 12px;border-radius:50px}
+        .product-info{padding:20px}
+        .product-info h3{font-size:1rem;margin-bottom:6px;font-family:var(--fb);font-weight:600}
+        .product-info .product-desc{font-size:.78rem;color:var(--muted);margin-bottom:12px}
+        .product-info .product-price{font-size:1.2rem;font-weight:700;color:var(--rose-dk)}
+        .product-info .product-price small{font-size:.75rem;color:var(--muted);font-weight:400}
+
+        /* DIFFERENTIALS */
+        .differentials{background:linear-gradient(135deg,var(--rose) 0%,var(--rose-dk) 100%)}
+        .differentials .section-header h2,.differentials .section-header p,.differentials .section-label{color:#fff}
+        .differentials .section-label{opacity:.8}
+        .diff-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:24px;max-width:1100px;margin:0 auto}
+        .diff-card{background:rgba(255,255,255,0.12);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,0.2);border-radius:var(--radius);padding:32px 24px;text-align:center;color:#fff;transition:var(--transition)}
+        .diff-card:hover{background:rgba(255,255,255,0.2);transform:translateY(-4px)}
+        .diff-card .diff-icon{font-size:2.4rem;margin-bottom:14px;display:block}
+        .diff-card h3{font-size:1.05rem;margin-bottom:8px}
+        .diff-card p{font-size:.85rem;opacity:.85;line-height:1.5}
+
+        /* TESTIMONIALS */
+        .testimonials-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;max-width:1100px;margin:0 auto}
+        .testimonial-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:32px;transition:var(--transition)}
+        .testimonial-card:hover{box-shadow:var(--shadow)}
+        .testimonial-stars{color:#FFC107;font-size:1rem;margin-bottom:14px}
+        .testimonial-text{font-size:.9rem;color:var(--muted);line-height:1.7;margin-bottom:18px;font-style:italic}
+        .testimonial-author{display:flex;align-items:center;gap:12px}
+        .testimonial-avatar{width:44px;height:44px;border-radius:50%;background:var(--blush);display:flex;align-items:center;justify-content:center;font-size:1.2rem}
+        .testimonial-name{font-weight:600;font-size:.88rem}
+        .testimonial-role{font-size:.72rem;color:var(--muted)}
+
+        /* CONTACT */
+        .contact-wrapper{display:grid;grid-template-columns:1fr 1fr;gap:48px;max-width:1100px;margin:0 auto}
+        .contact-info-cards{display:flex;flex-direction:column;gap:20px}
+        .contact-card{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:24px;display:flex;align-items:center;gap:16px;transition:var(--transition)}
+        .contact-card:hover{box-shadow:var(--shadow);border-color:var(--rose)}
+        .contact-card-icon{font-size:1.8rem;width:56px;height:56px;background:var(--rose-bg);border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+        .contact-card h4{font-size:.88rem;font-family:var(--fb);font-weight:600;margin-bottom:2px}
+        .contact-card p{font-size:.82rem;color:var(--muted)}
+        .contact-form{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:36px}
+        .contact-form h3{font-size:1.3rem;margin-bottom:24px}
+        .form-group{margin-bottom:18px}
+        .form-group label{display:block;font-size:.75rem;font-weight:600;margin-bottom:6px;color:var(--charcoal);text-transform:uppercase;letter-spacing:.04em}
+        .form-group input,.form-group textarea,.form-group select{width:100%;padding:12px 16px;border:1.5px solid var(--border);border-radius:12px;font-family:var(--fb);font-size:.88rem;background:var(--cream);color:var(--charcoal);transition:var(--transition);outline:none}
+        .form-group input:focus,.form-group textarea:focus,.form-group select:focus{border-color:var(--rose);box-shadow:0 0 0 3px rgba(212,96,122,0.1)}
+        .form-group textarea{resize:vertical;min-height:100px}
+
+        /* FOOTER */
+        .footer{background:var(--charcoal);color:#fff;padding:60px 5% 0}
+        .footer-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:48px;max-width:1100px;margin:0 auto;padding-bottom:40px}
+        .footer-col h4{font-size:1rem;margin-bottom:18px;color:var(--rose-lt)}
+        .footer-col p,.footer-col a{font-size:.82rem;color:rgba(255,255,255,0.6);line-height:1.8;display:block}
+        .footer-col a:hover{color:var(--rose-lt)}
+        .footer-bottom{border-top:1px solid rgba(255,255,255,0.08);text-align:center;padding:20px 5%;font-size:.78rem;color:rgba(255,255,255,0.3)}
+
+        /* WHATSAPP FLOAT */
+        .whatsapp-float{position:fixed;bottom:28px;right:28px;z-index:999}
+        .whatsapp-float a{width:60px;height:60px;background:var(--whatsapp);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.8rem;color:#fff;box-shadow:0 4px 20px rgba(37,211,102,0.4);transition:var(--transition);animation:pulse 2s infinite}
+        .whatsapp-float a:hover{transform:scale(1.1)}
+        .whatsapp-tooltip{position:absolute;right:72px;top:50%;transform:translateY(-50%);background:#fff;color:var(--charcoal);padding:10px 18px;border-radius:10px;font-size:.78rem;font-weight:500;white-space:nowrap;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:var(--transition)}
+        .whatsapp-float:hover .whatsapp-tooltip{opacity:1}
+
+        /* MODAL */
+        .modal-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(35,24,32,0.55);backdrop-filter:blur(6px);z-index:2000;display:none;align-items:center;justify-content:center;padding:20px}
+        .modal-overlay.open{display:flex}
+        .modal{background:var(--white);border-radius:24px;max-width:520px;width:100%;max-height:90vh;overflow-y:auto;animation:fadeUp .3s ease;position:relative}
+        .modal-img{height:240px;background:var(--blush);display:flex;align-items:center;justify-content:center;font-size:5rem;border-radius:24px 24px 0 0;position:relative}
+        .modal-close{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;background:rgba(35,24,32,0.5);color:#fff;border:none;font-size:1.2rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:var(--transition)}
+        .modal-close:hover{background:rgba(35,24,32,0.7)}
+        .modal-body{padding:28px}
+        .modal-body h2{font-size:1.4rem;margin-bottom:6px}
+        .modal-body .modal-cat{font-size:.78rem;color:var(--rose);font-weight:500;margin-bottom:14px}
+        .modal-body .modal-desc{font-size:.88rem;color:var(--muted);line-height:1.7;margin-bottom:20px}
+        .modal-body .modal-price{font-size:1.6rem;font-weight:700;color:var(--rose-dk);margin-bottom:24px;font-family:var(--fd)}
+        .modal-body .modal-price small{font-size:.8rem;color:var(--muted);font-weight:400;font-family:var(--fb)}
+        .btn-whatsapp{background:var(--whatsapp);color:#fff;padding:14px 28px;border-radius:50px;font-weight:600;font-size:.92rem;display:inline-flex;align-items:center;gap:8px;border:none;cursor:pointer;transition:var(--transition);width:100%;justify-content:center;font-family:var(--fb)}
+        .btn-whatsapp:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(37,211,102,0.3)}
+
+        @media(max-width:900px){.hero-visual{display:none}.contact-wrapper{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr;gap:32px}}
+        @media(max-width:768px){
+            .nav-links{display:none;position:fixed;top:var(--nav-h);left:0;right:0;background:var(--white);flex-direction:column;padding:24px;gap:20px;border-bottom:1px solid var(--border);box-shadow:var(--shadow)}
+            .nav-links.open{display:flex}
+            .mobile-toggle{display:flex}
+            .hero{padding-top:calc(var(--nav-h) + 20px);min-height:auto;padding-bottom:60px}
+            .hero h1{font-size:2rem}
+            .section{padding:60px 5%}
+            .catalog-grid{grid-template-columns:1fr 1fr}
+        }
+        @media(max-width:480px){.catalog-grid{grid-template-columns:1fr}.hero-ctas{flex-direction:column}.hero-ctas a,.hero-ctas button{width:100%;justify-content:center}}
+    </style>
+</head>
+<body>
+
+    <nav class="nav" id="nav">
+        <a href="#" class="nav-logo"><span>&#x1F380;</span> Vivi Ateli&ecirc;</a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#servicos">Servi&ccedil;os</a></li>
+            <li><a href="#catalogo">Cat&aacute;logo</a></li>
+            <li><a href="#diferenciais">Diferenciais</a></li>
+            <li><a href="#depoimentos">Depoimentos</a></li>
+            <li><a href="#contato">Contato</a></li>
+            <li><a href="https://wa.me/5547992649535?text=Ol%C3%A1%20Vivi%20Ateli%C3%AA!%20Vim%20pelo%20site%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." class="nav-cta" target="_blank">&#x1F4AC; WhatsApp</a></li>
+        </ul>
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+    </nav>
+
+    <section class="hero" id="hero">
+        <div class="hero-content">
+            <div class="hero-badge">&#x1F4CD; Joinville &ndash; SC &middot; Enviamos para todo o Brasil</div>
+            <h1>Conserto de roupas e <em>acess&oacute;rios artesanais</em> com carinho</h1>
+            <p>La&ccedil;os, faixinhas, vestidos infantis tem&aacute;ticos e conserto de roupas. Pe&ccedil;as feitas &agrave; m&atilde;o com amor para m&atilde;e e filha!</p>
+            <div class="hero-ctas">
+                <a href="https://wa.me/5547992649535?text=Ol%C3%A1%20Vivi%20Ateli%C3%AA!%20Vim%20pelo%20site%20e%20gostaria%20de%20fazer%20uma%20encomenda." class="btn-primary" target="_blank">&#x1F4AC; Fazer Encomenda</a>
+                <a href="#catalogo" class="btn-secondary">&#x1F3F7; Ver Cat&aacute;logo</a>
+            </div>
+        </div>
+        <div class="hero-visual"><div class="hero-emoji">&#x1F380;</div></div>
+    </section>
+
+    <section class="section" id="servicos">
+        <div class="section-header fade-up">
+            <span class="section-label">Nossos Servi&ccedil;os</span>
+            <h2>O que fazemos com <em>amor</em></h2>
+            <p>Trabalhamos com conserto, customiza&ccedil;&atilde;o e produ&ccedil;&atilde;o artesanal de pe&ccedil;as exclusivas</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card fade-up"><span class="service-icon">&#x2702;&#xFE0F;</span><h3>Conserto de Roupas</h3><p>Ajustes, barras, troca de z&iacute;per, reparos em geral. Sua roupa favorita como nova!</p></div>
+            <div class="service-card fade-up"><span class="service-icon">&#x1F380;</span><h3>La&ccedil;os e Bicos de Pato</h3><p>Acess&oacute;rios de cabelo artesanais em diversos modelos, cores e tamanhos.</p></div>
+            <div class="service-card fade-up"><span class="service-icon">&#x1F476;</span><h3>Faixinhas para Beb&ecirc;</h3><p>Faixinhas delicadas para beb&ecirc;s de 0 a 2 anos. Personalizadas e em kits.</p></div>
+            <div class="service-card fade-up"><span class="service-icon">&#x1F457;</span><h3>Vestidos Tem&aacute;ticos</h3><p>Aventais e vestidos tem&aacute;ticos para festas e datas especiais. Feitos sob medida!</p></div>
+        </div>
+    </section>
+
+    <section class="section" id="catalogo" style="background:var(--rose-bg)">
+        <div class="section-header fade-up">
+            <span class="section-label">Cat&aacute;logo</span>
+            <h2>Nossos <em>Produtos</em></h2>
+            <p>Pe&ccedil;as feitas &agrave; m&atilde;o com materiais de qualidade</p>
+        </div>
+        <div class="catalog-filters fade-up">
+            <button class="filter-btn active" data-filter="all">Todos</button>
+            <button class="filter-btn" data-filter="lacos">&#x1F380; La&ccedil;os</button>
+            <button class="filter-btn" data-filter="faixas">&#x1F476; Faixinhas</button>
+            <button class="filter-btn" data-filter="tiaras">&#x1F48E; Tiaras</button>
+            <button class="filter-btn" data-filter="roupas">&#x2702;&#xFE0F; Roupas</button>
+        </div>
+        <div class="catalog-grid" id="catalogGrid"></div>
+    </section>
+
+    <section class="section differentials" id="diferenciais">
+        <div class="section-header fade-up">
+            <span class="section-label">Por que nos escolher</span>
+            <h2>Nossos <em style="color:#fff">Diferenciais</em></h2>
+            <p>Qualidade artesanal com atendimento personalizado</p>
+        </div>
+        <div class="diff-grid">
+            <div class="diff-card fade-up"><span class="diff-icon">&#x2702;&#xFE0F;</span><h3>100% Artesanal</h3><p>Cada pe&ccedil;a &eacute; feita &agrave; m&atilde;o com aten&ccedil;&atilde;o aos detalhes e materiais selecionados.</p></div>
+            <div class="diff-card fade-up"><span class="diff-icon">&#x1F4E6;</span><h3>Envio Nacional</h3><p>Enviamos para todo o Brasil com seguran&ccedil;a e cuidado na embalagem.</p></div>
+            <div class="diff-card fade-up"><span class="diff-icon">&#x1F3A8;</span><h3>Personaliza&ccedil;&atilde;o</h3><p>Pe&ccedil;as personalizadas sob encomenda. Escolha cores, temas e tamanhos.</p></div>
+            <div class="diff-card fade-up"><span class="diff-icon">&#x2764;&#xFE0F;</span><h3>M&atilde;e &amp; Filha</h3><p>Cole&ccedil;&otilde;es especiais para m&atilde;e e filha combinarem com estilo!</p></div>
+        </div>
+    </section>
+
+    <section class="section" id="depoimentos">
+        <div class="section-header fade-up">
+            <span class="section-label">Depoimentos</span>
+            <h2>O que dizem nossas <em>clientes</em></h2>
+            <p>Feedback de quem j&aacute; encomendou com a Vivi Ateli&ecirc;</p>
+        </div>
+        <div class="testimonials-grid">
+            <div class="testimonial-card fade-up">
+                <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <p class="testimonial-text">"Amei os la&ccedil;os que encomendei! S&atilde;o lindos, bem feitos e chegaram r&aacute;pido. Minha filha ficou encantada!"</p>
+                <div class="testimonial-author"><div class="testimonial-avatar">&#x1F469;</div><div><div class="testimonial-name">Amanda O.</div><div class="testimonial-role">Cliente</div></div></div>
+            </div>
+            <div class="testimonial-card fade-up">
+                <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <p class="testimonial-text">"O vestidinho da Chapeuzinho Vermelho ficou perfeito para a festa da minha neta. Recomendo demais o trabalho da Vivi!"</p>
+                <div class="testimonial-author"><div class="testimonial-avatar">&#x1F475;</div><div><div class="testimonial-name">Leandro R.</div><div class="testimonial-role">Cliente</div></div></div>
+            </div>
+            <div class="testimonial-card fade-up">
+                <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <p class="testimonial-text">"Fiz um conserto de uma cal&ccedil;a jeans que amo e ficou impec&aacute;vel! Atendimento atencioso e pre&ccedil;o justo."</p>
+                <div class="testimonial-author"><div class="testimonial-avatar">&#x1F468;</div><div><div class="testimonial-name">[PREENCHER]</div><div class="testimonial-role">Cliente</div></div></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="contato" style="background:#faf8f7">
+        <div class="section-header fade-up">
+            <span class="section-label">Contato</span>
+            <h2>Fale <em>Conosco</em></h2>
+            <p>Entre em contato para fazer sua encomenda ou tirar d&uacute;vidas</p>
+        </div>
+        <div class="contact-wrapper">
+            <div class="contact-info-cards fade-up">
+                <div class="contact-card"><div class="contact-card-icon">&#x1F4F1;</div><div><h4>WhatsApp</h4><p>(47) 99264-9535</p></div></div>
+                <div class="contact-card"><div class="contact-card-icon">&#x1F4F7;</div><div><h4>Instagram</h4><p>@vivii.atelie</p></div></div>
+                <div class="contact-card"><div class="contact-card-icon">&#x1F4CD;</div><div><h4>Localiza&ccedil;&atilde;o</h4><p>Joinville &ndash; SC &middot; Atendimento com hora marcada</p></div></div>
+                <div class="contact-card"><div class="contact-card-icon">&#x1F4E6;</div><div><h4>Entregas</h4><p>Enviamos para todo o Brasil</p></div></div>
+            </div>
+            <div class="contact-form fade-up">
+                <h3>Envie sua mensagem</h3>
+                <form id="contactForm">
+                    <div class="form-group"><label>Seu nome</label><input type="text" id="cName" placeholder="Digite seu nome" required></div>
+                    <div class="form-group"><label>Assunto</label><select id="cSubject"><option value="Encomenda">Fazer uma encomenda</option><option value="Conserto">Conserto de roupa</option><option value="Or&ccedil;amento">Solicitar or&ccedil;amento</option><option value="D&uacute;vida">Tirar d&uacute;vidas</option></select></div>
+                    <div class="form-group"><label>Mensagem</label><textarea id="cMsg" placeholder="Descreva o que voc&ecirc; precisa..." rows="4"></textarea></div>
+                    <button type="submit" class="btn-whatsapp">&#x1F4AC; Enviar pelo WhatsApp</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-col"><h4>&#x1F380; Vivi Ateli&ecirc;</h4><p>Conserto de roupas, acess&oacute;rios de cabelo, faixinhas para beb&ecirc; e vestidos infantis tem&aacute;ticos. Feito &agrave; m&atilde;o com amor!</p></div>
+            <div class="footer-col"><h4>Links R&aacute;pidos</h4><a href="#servicos">Servi&ccedil;os</a><a href="#catalogo">Cat&aacute;logo</a><a href="#diferenciais">Diferenciais</a><a href="#contato">Contato</a></div>
+            <div class="footer-col"><h4>Contato</h4><p>&#x1F4F1; (47) 99264-9535</p><p>&#x1F4F7; @vivii.atelie</p><p>&#x1F4CD; Joinville &ndash; SC</p><p>&#x1F4E6; Envio para todo o Brasil</p></div>
+        </div>
+        <div class="footer-bottom">&copy; 2026 Vivi Ateli&ecirc; &mdash; Todos os direitos reservados | Desenvolvido por LocalHub</div>
+    </footer>
+
+    <div class="whatsapp-float">
+        <div class="whatsapp-tooltip">Fale conosco pelo WhatsApp!</div>
+        <a href="https://wa.me/5547992649535?text=Ol%C3%A1%20Vivi%20Ateli%C3%AA!%20Vim%20pelo%20site%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." target="_blank" aria-label="WhatsApp">&#x1F4AC;</a>
+    </div>
+
+    <div class="modal-overlay" id="productModal">
+        <div class="modal">
+            <div class="modal-img" id="modalImg">
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+                <span id="modalEmoji"></span>
+            </div>
+            <div class="modal-body">
+                <div class="modal-cat" id="modalCat"></div>
+                <h2 id="modalName"></h2>
+                <p class="modal-desc" id="modalDesc"></p>
+                <div class="modal-price" id="modalPrice"></div>
+                <a id="modalWhatsapp" href="#" target="_blank" class="btn-whatsapp" onclick="trackEvent('whatsapp_click',document.getElementById('modalName').textContent)">&#x1F4AC; Pedir pelo WhatsApp</a>
+                <div style="margin-top:12px;border-top:1px solid var(--border);padding-top:16px">
+                    <p style="font-size:.82rem;font-weight:600;color:var(--charcoal);margin-bottom:10px">Ou solicite pelo site:</p>
+                    <form id="siteOrderForm" onsubmit="return submitSiteOrder(event)">
+                        <div class="form-group" style="margin-bottom:10px"><input type="text" id="soName" placeholder="Seu nome" required style="padding:10px 14px;font-size:.85rem"></div>
+                        <div class="form-group" style="margin-bottom:10px"><input type="tel" id="soPhone" placeholder="WhatsApp (47) 9xxxx-xxxx" required style="padding:10px 14px;font-size:.85rem"></div>
+                        <div class="form-group" style="margin-bottom:10px"><textarea id="soMsg" placeholder="Observa&ccedil;&otilde;es (cor, tamanho...)" rows="2" style="padding:10px 14px;font-size:.85rem"></textarea></div>
+                        <button type="submit" class="btn-whatsapp" style="background:var(--rose)">&#x1F4E9; Solicitar pelo Site</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST -->
+    <div id="siteToast" style="position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--charcoal,#231820);color:#fff;border-radius:100px;padding:10px 22px;font-size:.82rem;font-weight:500;z-index:9999;opacity:0;transition:all .3s;pointer-events:none;white-space:nowrap"></div>
+
+<script>
+// ══════════════════════════════════════════════════════════════════
+// SUPABASE CONFIG - MESMOS DADOS DO HUB
+// ══════════════════════════════════════════════════════════════════
+var SB_URL = 'https://pxpmygedvqddkmotkusm.supabase.co';
+var SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InB4cG15Z2VkdnFkZGttb3RrdXNtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzUzNDM3MDAsImV4cCI6MjA5MDkxOTcwMH0.MglNcY5NkOziQkF2pIFAkmcWa0I87jeJhtxXbW90pPs';
+var sbOk = false;
+
+function sbFetch(table, params, opts) {
+  opts = opts || {};
+  return fetch(SB_URL + '/rest/v1/' + table + (params || ''), {
+    method: opts.method || 'GET',
+    headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY, 'Content-Type': 'application/json', 'Prefer': opts.prefer || 'return=representation', ...(opts.headers || {}) },
+    body: opts.body ? JSON.stringify(opts.body) : undefined
+  }).then(r => r.json());
+}
+
+function trackEvent(tipo, ref) {
+  if (!sbOk) return;
+  sbFetch('vivi_analytics', '', { method: 'POST', body: { tipo, referencia: ref || null } }).catch(() => {});
+}
+
+function siteToast(msg) {
+  var el = document.getElementById('siteToast');
+  el.textContent = msg; el.style.opacity = '1'; el.style.transform = 'translateX(-50%) translateY(0)';
+  setTimeout(() => { el.style.opacity = '0'; el.style.transform = 'translateX(-50%) translateY(20px)'; }, 3000);
+}
+</script>
+
+<script>
+// Fallback products (used when Supabase unavailable)
+const FALLBACK = [
+    {id:1,categoria:'lacos',emoji:'\uD83C\uDF80',nome:'Bico de Pato com La\u00e7o',preco:10,categoria_label:'La\u00e7os & Bicos',descricao:'Artesanal, diversas cores e estampas.',foto_url:null},
+    {id:2,categoria:'lacos',emoji:'\uD83C\uDF38',nome:'La\u00e7o Triplo / Pom Pom',preco:15,categoria_label:'La\u00e7os & Bicos',descricao:'Sob encomenda, colorido e delicado.',foto_url:null},
+    {id:3,categoria:'lacos',emoji:'\uD83D\uDDA4',nome:'Bico de Pato 3 Camadas',preco:15,categoria_label:'La\u00e7os & Bicos',descricao:'Sofisticado, v\u00e1rias cores dispon\u00edveis.',foto_url:null},
+    {id:4,categoria:'faixas',emoji:'\uD83D\uDC76',nome:'Faixinha Personalizada',preco:45,categoria_label:'Faixinhas Beb\u00ea',descricao:'Nome ou tema \u00e0 escolha. 0 a 2 anos.',foto_url:null},
+    {id:5,categoria:'faixas',emoji:'\uD83C\uDF08',nome:'Kit Faixinhas Delicadas',preco:29.99,categoria_label:'Faixinhas Beb\u00ea',descricao:'Sortidas em cores suaves.',foto_url:null},
+    {id:6,categoria:'faixas',emoji:'\uD83C\uDF81',nome:'Kit 5 Faixinhas Gorgor\u00e3o',preco:29.99,categoria_label:'Faixinhas Beb\u00ea',descricao:'Fita gorgor\u00e3o, cores variadas.',foto_url:null},
+    {id:7,categoria:'tiaras',emoji:'\uD83C\uDF3A',nome:'Tiara Flor Pom Pom',preco:18,categoria_label:'Tiaras & Arcos',descricao:'Flor artesanal, para festinhas.',foto_url:null},
+    {id:8,categoria:'tiaras',emoji:'\uD83D\uDC8E',nome:'Tiara P\u00e9rola Furtacor',preco:15,categoria_label:'Tiaras & Arcos',descricao:'Elegante, para adultas.',foto_url:null},
+    {id:9,categoria:'tiaras',emoji:'\uD83C\uDF1F',nome:'Tiara Mini La\u00e7os',preco:18,categoria_label:'Tiaras & Arcos',descricao:'Fofura para crian\u00e7as e adultas.',foto_url:null},
+    {id:10,categoria:'roupas',emoji:'\uD83C\uDFAD',nome:'Fantasia Tem\u00e1tica Infantil',preco:null,categoria_label:'Roupas & Fantasias',descricao:'Feita sob medida para festas.',foto_url:null},
+    {id:11,categoria:'roupas',emoji:'\uD83D\uDC69\u200D\uD83D\uDC67',nome:'Look M\u00e3e e Filha',preco:null,categoria_label:'Roupas & Fantasias',descricao:'Conjunto combinado personalizado.',foto_url:null},
+    {id:12,categoria:'roupas',emoji:'\u2702\uFE0F',nome:'Conserto de Roupas',preco:null,categoria_label:'Roupas & Fantasias',descricao:'Ajustes e reparos. Hora marcada.',foto_url:null},
+];
+
+const WA = "5547992649535";
+var PRODUCTS = [];
+var _currentProduct = null;
+
+function fmtPrice(v) { return v ? 'R$ ' + Number(v).toFixed(2).replace('.', ',') : 'Sob consulta'; }
+function waLink(t) { return `https://wa.me/${WA}?text=${encodeURIComponent(t)}`; }
+
+// Load catalog from Supabase (fallback to static)
+async function loadCatalog() {
+    try {
+        var data = await sbFetch('vivi_catalogo', '?visivel_site=eq.true&status=eq.ativo&order=ordem.asc,id.asc');
+        if (data && data.length) { PRODUCTS = data; sbOk = true; }
+        else PRODUCTS = FALLBACK;
+    } catch(e) { PRODUCTS = FALLBACK; }
+    renderCatalog('all');
+    trackEvent('page_view', 'site');
+}
+
+function renderCatalog(filter) {
+    var grid = document.getElementById("catalogGrid");
+    var list = PRODUCTS.filter(p => (filter === "all" || p.categoria === filter));
+    if (!list.length) { grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:60px;color:var(--muted)"><div style="font-size:3rem;margin-bottom:12px">\uD83D\uDD0D</div><p>Nenhum produto encontrado</p></div>'; return; }
+    grid.innerHTML = list.map(p => {
+        var img = p.foto_url ? `<img src="${p.foto_url}" alt="${p.nome}" style="width:100%;height:100%;object-fit:cover">` : `<span>${p.emoji || '\uD83C\uDF80'}</span>`;
+        return `<div class="product-card" onclick="openModal(${p.id})">
+            <div class="product-img"><span class="tag">${p.categoria_label || ''}</span>${img}</div>
+            <div class="product-info"><h3>${p.nome}</h3><p class="product-desc">${p.descricao || ''}</p><div class="product-price">${fmtPrice(p.preco)}</div></div>
+        </div>`;
+    }).join("");
+}
+
+function openModal(id) {
+    var p = PRODUCTS.find(x => x.id === id); if (!p) return;
+    _currentProduct = p;
+    var imgEl = document.getElementById("modalImg");
+    if (p.foto_url) { imgEl.innerHTML = `<button class="modal-close" onclick="closeModal()">&times;</button><img src="${p.foto_url}" alt="${p.nome}" style="width:100%;height:100%;object-fit:cover">`; }
+    else { imgEl.innerHTML = `<button class="modal-close" onclick="closeModal()">&times;</button><span id="modalEmoji">${p.emoji || '\uD83C\uDF80'}</span>`; }
+    document.getElementById("modalCat").textContent = p.categoria_label || '';
+    document.getElementById("modalName").textContent = p.nome;
+    document.getElementById("modalDesc").textContent = p.descricao || '';
+    document.getElementById("modalPrice").innerHTML = p.preco ? `${fmtPrice(p.preco)} <small>/ unidade</small>` : `<small>Sob consulta</small>`;
+    document.getElementById("modalWhatsapp").href = waLink(`Ol\u00e1 Vivi Ateli\u00ea! Tenho interesse no produto: *${p.nome}* (${fmtPrice(p.preco)}). Poderia me enviar mais detalhes?`);
+    // reset order form
+    document.getElementById('soName').value = '';
+    document.getElementById('soPhone').value = '';
+    document.getElementById('soMsg').value = '';
+    document.getElementById("productModal").classList.add("open"); document.body.style.overflow = "hidden";
+    trackEvent('produto_click', p.nome);
+}
+function closeModal() { document.getElementById("productModal").classList.remove("open"); document.body.style.overflow = ""; }
+document.getElementById("productModal").addEventListener("click", function(e) { if (e.target === this) closeModal(); });
+
+// Submit site order to Supabase
+async function submitSiteOrder(e) {
+    e.preventDefault();
+    var nome = document.getElementById('soName').value.trim();
+    var tel = document.getElementById('soPhone').value.trim();
+    var msg = document.getElementById('soMsg').value.trim();
+    if (!nome || !tel) { siteToast('Preencha nome e telefone!'); return false; }
+    var data = {
+        cliente: nome,
+        telefone: tel.replace(/\D/g, ''),
+        produto_nome: _currentProduct ? _currentProduct.nome : 'N/A',
+        produto_id: _currentProduct ? _currentProduct.id : null,
+        mensagem: msg || null,
+        status: 'Novo'
+    };
+    try {
+        await sbFetch('vivi_pedidos_site', '', { method: 'POST', body: data });
+        trackEvent('pedido_site', data.produto_nome);
+        closeModal();
+        siteToast('Pedido enviado! Entraremos em contato pelo WhatsApp.');
+    } catch(err) {
+        siteToast('Erro ao enviar. Tente pelo WhatsApp.');
+    }
+    return false;
+}
+
+document.querySelectorAll(".filter-btn").forEach(btn=>{
+    btn.addEventListener("click",function(){
+        document.querySelectorAll(".filter-btn").forEach(b=>b.classList.remove("active"));
+        this.classList.add("active");
+        var f = this.dataset.filter;
+        renderCatalog(f === 'all' ? 'all' : f === 'lacos' ? 'lacos' : f === 'faixas' ? 'faixas' : f === 'tiaras' ? 'tiaras' : f === 'roupas' ? 'roupas' : f);
+    });
+});
+
+document.getElementById("contactForm").addEventListener("submit",function(e){
+    e.preventDefault();
+    const n=document.getElementById("cName").value,s=document.getElementById("cSubject").value,m=document.getElementById("cMsg").value;
+    window.open(waLink(`Ol\u00e1 Vivi Ateli\u00ea! Meu nome \u00e9 *${n}*.\n\nAssunto: *${s}*\n\n${m}\n\nEnviado pelo site.`),"_blank");
+});
+
+window.addEventListener("scroll",()=>document.getElementById("nav").classList.toggle("scrolled",window.scrollY>50));
+document.getElementById("mobileToggle").addEventListener("click",()=>document.getElementById("navLinks").classList.toggle("open"));
+document.querySelectorAll(".nav-links a").forEach(a=>a.addEventListener("click",()=>document.getElementById("navLinks").classList.remove("open")));
+
+const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add("visible")})},{threshold:0.1});
+document.querySelectorAll(".fade-up").forEach(el=>obs.observe(el));
+loadCatalog();
+</script>
+</body>
+</html>
