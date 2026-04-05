@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Vivi Ateli&ecirc; &ndash; HUB de Gest&atilde;o</title>
+<title>Vivi Ateliê – Painel Geral</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -241,56 +241,39 @@ body.admin-mode #page-painel button,body.admin-mode #page-painel a[style*="borde
 .conn-status{font-size:.6rem;padding:4px 8px;border-radius:6px;display:inline-flex;align-items:center;gap:4px;margin-top:6px}
 .conn-ok{background:rgba(34,197,94,.15);color:#22c55e}
 .conn-err{background:rgba(239,68,68,.15);color:#ef4444}
+
+body.admin-mode .metric-card{background:rgba(232,120,142,.12)!important}
+.qa-btn{display:flex;align-items:center;gap:10px;width:100%;padding:12px 16px;background:var(--white);border:1px solid var(--border);border-radius:12px;cursor:pointer;font-family:var(--fb);font-size:.82rem;font-weight:500;color:var(--charcoal);text-align:left;transition:all .2s;text-decoration:none}
+.qa-btn:hover{border-color:var(--rose)!important;box-shadow:0 4px 16px rgba(212,96,122,.08)}
+body.admin-mode .qa-btn{background:var(--admin-2)!important}
 </style>
 </head>
 <body>
 <div class="shell">
-
-<!-- SIDEBAR -->
 <aside class="sidebar" id="sidebar">
-  <div class="sidebar-logo">
-    <div class="logo-main">Vivi Ateli&ecirc;</div>
-    <div class="logo-sub">Hub de Gest&atilde;o</div>
-    <div class="conn-status" id="connStatus"></div>
-  </div>
+  <div class="sidebar-logo"><div class="logo-main">Vivi Ateliê</div><div class="logo-sub">Hub de Gestão</div><div class="conn-status" id="connStatus"></div></div>
   <div class="sidebar-section">Principal</div>
-  <div class="nav-item active" onclick="goPage('painel')"><span class="nav-dot"></span><span class="nav-icon">&#x1F4CA;</span> Painel</div>
-  <div class="sidebar-section">P&uacute;blico</div>
-  <div class="nav-item" onclick="goPage('vitrine')"><span class="nav-dot"></span><span class="nav-icon">&#x1F380;</span> Vitrine</div>
-  <div class="nav-item nav-admin" onclick="goPage('catalogo')"><span class="nav-dot"></span><span class="nav-icon">&#x1F4E6;</span> Cat&aacute;logo</div>
+  <a class="nav-item active" href="hub.html"><span class="nav-dot"></span><span class="nav-icon">📊</span> Painel</a>
+  <div class="sidebar-section">Público</div>
+  <a class="nav-item" href="catalogo.html"><span class="nav-dot"></span><span class="nav-icon">🎀</span> Vitrine</a>
+  <a class="nav-item nav-admin" href="catalogo.html"><span class="nav-dot"></span><span class="nav-icon">📦</span> Catálogo</a>
   <div class="sidebar-section nav-admin-section">Admin</div>
-  <div class="nav-item nav-admin" onclick="goPage('encomendas')"><span class="nav-dot"></span><span class="nav-icon">&#x1F4CB;</span> Encomendas <span class="nav-badge" id="badgePedidos" style="display:none">0</span></div>
-  <div class="nav-item nav-admin" onclick="goPage('orcamento')"><span class="nav-dot"></span><span class="nav-icon">&#x1F4B0;</span> Or&ccedil;amento</div>
-  <div class="nav-item nav-admin" onclick="goPage('analytics')"><span class="nav-dot"></span><span class="nav-icon">&#x1F4CA;</span> Analytics</div>
-  <div class="sidebar-footer">
-    <div class="sidebar-mode" onclick="toggleMode()">
-      <span class="mode-icon" id="modeIcon">&#x1F319;</span>
-      <span class="mode-text" id="modeText">Modo Admin</span>
-      <span class="mode-badge" id="modeBadge">OFF</span>
-    </div>
-  </div>
+  <a class="nav-item nav-admin" href="encomendas.html"><span class="nav-dot"></span><span class="nav-icon">📋</span> Encomendas <span class="nav-badge" id="badgePedidos" style="display:none">0</span></a>
+  <a class="nav-item nav-admin" href="orcamento.html"><span class="nav-dot"></span><span class="nav-icon">💰</span> Orçamento</a>
+  <a class="nav-item nav-admin" href="analytics.html"><span class="nav-dot"></span><span class="nav-icon">📊</span> Analytics</a>
+  <div class="sidebar-footer"><div class="sidebar-mode" onclick="toggleMode()"><span class="mode-icon" id="modeIcon">🌙</span><span class="mode-text" id="modeText">Modo Admin</span><span class="mode-badge" id="modeBadge">OFF</span></div></div>
 </aside>
-
-<button class="mobile-toggle" onclick="document.getElementById('sidebar').classList.toggle('open')">&#9776;</button>
-
+<button class="mobile-toggle" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button>
 <main class="main">
-  <div class="topbar">
-    <div class="topbar-title" id="topTitle">Site <span>Institucional</span></div>
-    <div class="topbar-right">
-      <div class="topbar-pill" id="topPill">P&uacute;blico</div>
-      <a href="https://wa.me/5547992649535" target="_blank" class="topbar-wpp">&#x1F4AC; WhatsApp</a>
-    </div>
-  </div>
-
-  <!-- ═══ PAGE: PAINEL (DASHBOARD) ═══ -->
-  <div class="page active" id="page-painel">
+  <div class="topbar"><div class="topbar-title"><span>Painel</span> Geral</div><div class="topbar-right"><div class="topbar-pill">Dashboard</div><a href="https://wa.me/5547992649535" target="_blank" class="topbar-wpp">💬 WhatsApp</a></div></div>
+<div class="page" style="display:block" id="page-painel">
     <!-- Header com boas vindas + link site -->
     <div class="card" style="margin-bottom:18px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px">
       <div>
         <div class="card-title" style="font-size:1.4rem">Bem-vinda ao <em>Painel</em> &#x1F380;</div>
         <div class="card-sub" style="margin-bottom:0">Vis&atilde;o geral do seu neg&oacute;cio hoje.</div>
       </div>
-      <a href="index.html" target="_blank" style="display:inline-flex;align-items:center;gap:6px;background:var(--rose);color:#fff;border:none;border-radius:10px;padding:10px 20px;font-size:.82rem;font-weight:600;cursor:pointer;text-decoration:none;font-family:var(--fb);transition:background .2s">&#x2197; Abrir Site</a>
+      <a href="vivi-atelie-site.html" target="_blank" style="display:inline-flex;align-items:center;gap:6px;background:var(--rose);color:#fff;border:none;border-radius:10px;padding:10px 20px;font-size:.82rem;font-weight:600;cursor:pointer;text-decoration:none;font-family:var(--fb);transition:background .2s">&#x2197; Abrir Site</a>
     </div>
 
     <!-- Stats Row Principal -->
@@ -353,13 +336,13 @@ body.admin-mode #page-painel button,body.admin-mode #page-painel a[style*="borde
         <div class="card-title">Acesso <em>R&aacute;pido</em></div>
         <div class="card-sub">Atalhos para as &aacute;reas mais usadas.</div>
         <div style="display:flex;flex-direction:column;gap:10px">
-          <button onclick="goPage('catalogo')" style="display:flex;align-items:center;gap:10px;width:100%;padding:12px 16px;background:var(--white);border:1px solid var(--border);border-radius:12px;cursor:pointer;font-family:var(--fb);font-size:.82rem;font-weight:500;color:var(--charcoal);text-align:left;transition:all .2s">
+          <button onclick="window.location.href='catalogo.html'" style="display:flex;align-items:center;gap:10px;width:100%;padding:12px 16px;background:var(--white);border:1px solid var(--border);border-radius:12px;cursor:pointer;font-family:var(--fb);font-size:.82rem;font-weight:500;color:var(--charcoal);text-align:left;transition:all .2s">
             <span style="font-size:1.2rem">&#x1F4E6;</span> <span>Gerenciar Cat&aacute;logo</span> <span style="margin-left:auto;font-size:.7rem;color:var(--muted)" id="d-cat-total">0 produtos</span>
           </button>
-          <button onclick="goPage('encomendas')" style="display:flex;align-items:center;gap:10px;width:100%;padding:12px 16px;background:var(--white);border:1px solid var(--border);border-radius:12px;cursor:pointer;font-family:var(--fb);font-size:.82rem;font-weight:500;color:var(--charcoal);text-align:left;transition:all .2s">
+          <button onclick="window.location.href='encomendas.html'" style="display:flex;align-items:center;gap:10px;width:100%;padding:12px 16px;background:var(--white);border:1px solid var(--border);border-radius:12px;cursor:pointer;font-family:var(--fb);font-size:.82rem;font-weight:500;color:var(--charcoal);text-align:left;transition:all .2s">
             <span style="font-size:1.2rem">&#x1F4CB;</span> <span>Painel de Encomendas</span> <span style="margin-left:auto;font-size:.7rem;color:var(--muted)" id="d-enc-total">0 pedidos</span>
           </button>
-          <button onclick="goPage('orcamento')" style="display:flex;align-items:center;gap:10px;width:100%;padding:12px 16px;background:var(--white);border:1px solid var(--border);border-radius:12px;cursor:pointer;font-family:var(--fb);font-size:.82rem;font-weight:500;color:var(--charcoal);text-align:left;transition:all .2s">
+          <button onclick="window.location.href='orcamento.html'" style="display:flex;align-items:center;gap:10px;width:100%;padding:12px 16px;background:var(--white);border:1px solid var(--border);border-radius:12px;cursor:pointer;font-family:var(--fb);font-size:.82rem;font-weight:500;color:var(--charcoal);text-align:left;transition:all .2s">
             <span style="font-size:1.2rem">&#x1F4B0;</span> <span>Gerar Or&ccedil;amento</span>
           </button>
           <a href="https://wa.me/5547992649535" target="_blank" style="display:flex;align-items:center;gap:10px;width:100%;padding:12px 16px;background:var(--white);border:1px solid var(--border);border-radius:12px;cursor:pointer;font-family:var(--fb);font-size:.82rem;font-weight:500;color:var(--charcoal);text-align:left;transition:all .2s;text-decoration:none">
@@ -394,208 +377,9 @@ body.admin-mode #page-painel button,body.admin-mode #page-painel a[style*="borde
       </div>
     </div>
   </div>
-
-  <!-- ═══ PAGE: VITRINE ═══ -->
-  <div class="page" id="page-vitrine">
-    <div class="card">
-      <div class="card-title">Vitrine de <em>Produtos</em></div>
-      <div class="card-sub">Visualiza&ccedil;&atilde;o p&uacute;blica do cat&aacute;logo. Clique em qualquer item para pedir pelo WhatsApp.</div>
-      <div class="cat-toolbar">
-        <input class="cat-search" id="vitrineSearch" placeholder="&#x1F50D; Buscar produto..." oninput="renderVitrine()">
-        <button class="btn-outline on" onclick="setVitrineFilter('todos',this)">Todos</button>
-        <button class="btn-outline" onclick="setVitrineFilter('lacos',this)">&#x1F380; La&ccedil;os</button>
-        <button class="btn-outline" onclick="setVitrineFilter('faixas',this)">Faixinhas</button>
-        <button class="btn-outline" onclick="setVitrineFilter('tiaras',this)">Tiaras</button>
-        <button class="btn-outline" onclick="setVitrineFilter('roupas',this)">Roupas</button>
-      </div>
-      <div class="cat-grid" id="vitrineGrid"></div>
-    </div>
-  </div>
-
-  <!-- ═══ PAGE: CATALOGO CRUD ═══ -->
-  <div class="page" id="page-catalogo">
-    <div class="card">
-      <div class="card-title">Gerenciar <em>Cat&aacute;logo</em></div>
-      <div class="card-sub">Cadastre, edite e remova produtos. Marque quais aparecem no site.</div>
-      <div class="cat-toolbar">
-        <button class="btn-rose" onclick="openProductModal()">+ Novo Produto</button>
-        <input class="cat-search" id="catSearch" placeholder="&#x1F50D; Buscar..." oninput="renderCatalogAdmin()">
-        <button class="btn-outline on" onclick="setCatFilter('todos',this)">Todos</button>
-        <button class="btn-outline" onclick="setCatFilter('lacos',this)">La&ccedil;os</button>
-        <button class="btn-outline" onclick="setCatFilter('faixas',this)">Faixas</button>
-        <button class="btn-outline" onclick="setCatFilter('tiaras',this)">Tiaras</button>
-        <button class="btn-outline" onclick="setCatFilter('roupas',this)">Roupas</button>
-      </div>
-      <div class="cat-grid" id="catAdminGrid"></div>
-    </div>
-  </div>
-
-  <!-- ═══ PAGE: ENCOMENDAS ═══ -->
-  <div class="page" id="page-encomendas">
-    <div class="stats-row">
-      <div class="stat-card"><div class="stat-icon">&#x1F4CB;</div><div class="stat-val" id="s-total">0</div><div class="stat-label">Total</div></div>
-      <div class="stat-card"><div class="stat-icon">&#x1F195;</div><div class="stat-val" id="s-novos">0</div><div class="stat-label">Novos (site)</div><div class="stat-delta" id="s-novos-delta"></div></div>
-      <div class="stat-card"><div class="stat-icon">&#x231B;</div><div class="stat-val" id="s-pend">0</div><div class="stat-label">Pendentes</div></div>
-      <div class="stat-card"><div class="stat-icon">&#x2705;</div><div class="stat-val" id="s-pronto">0</div><div class="stat-label">Prontos</div></div>
-    </div>
-    <div class="card">
-      <div class="card-title">Painel de <em>Encomendas</em></div>
-      <div class="card-sub">Gerencie encomendas manuais e pedidos recebidos pelo site.</div>
-      <div class="tabs">
-        <button class="tab active" onclick="setOrderTab('manual',this)">&#x1F4CB; Encomendas Manuais</button>
-        <button class="tab" onclick="setOrderTab('site',this)">&#x1F310; Pedidos do Site <span id="tabBadgeSite" style="background:var(--red);color:#fff;font-size:.6rem;padding:1px 6px;border-radius:50px;margin-left:4px;display:none">0</span></button>
-      </div>
-      <!-- Tab: Manual -->
-      <div class="tab-panel active" id="tab-manual">
-        <div style="display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap;align-items:center">
-          <button class="btn-rose" onclick="openOrderModal()">+ Nova encomenda</button>
-          <button class="btn-outline on" onclick="setOFilter('todos',this)">Todos</button>
-          <button class="btn-outline" onclick="setOFilter('Pendente',this)">Pendentes</button>
-          <button class="btn-outline" onclick="setOFilter('Em produ\u00e7\u00e3o',this)">Produ&ccedil;&atilde;o</button>
-          <button class="btn-outline" onclick="setOFilter('Pronto',this)">Prontos</button>
-          <button class="btn-outline" onclick="setOFilter('Entregue',this)">Entregues</button>
-        </div>
-        <div style="overflow-x:auto">
-          <table class="tbl"><thead><tr><th>#</th><th>Cliente</th><th>Produto</th><th>Valor</th><th>Prazo</th><th>Status</th><th>A&ccedil;&otilde;es</th></tr></thead>
-          <tbody id="ordersBody"></tbody></table>
-          <div class="empty-state" id="ordersEmpty" style="display:none"><div class="empty-icon">&#x1F4CB;</div><div class="empty-text">Nenhuma encomenda encontrada</div></div>
-        </div>
-      </div>
-      <!-- Tab: Site -->
-      <div class="tab-panel" id="tab-site">
-        <div style="display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap;align-items:center">
-          <button class="btn-outline on" onclick="setSiteFilter('todos',this)">Todos</button>
-          <button class="btn-outline" onclick="setSiteFilter('Novo',this)">Novos</button>
-          <button class="btn-outline" onclick="setSiteFilter('Confirmado',this)">Confirmados</button>
-          <button class="btn-outline" onclick="setSiteFilter('Em produ\u00e7\u00e3o',this)">Produ&ccedil;&atilde;o</button>
-          <button class="btn-outline" onclick="setSiteFilter('Entregue',this)">Entregues</button>
-        </div>
-        <div style="overflow-x:auto">
-          <table class="tbl"><thead><tr><th>#</th><th>Cliente</th><th>Telefone</th><th>Produto</th><th>Mensagem</th><th>Data</th><th>Status</th><th>A&ccedil;&otilde;es</th></tr></thead>
-          <tbody id="siteOrdersBody"></tbody></table>
-          <div class="empty-state" id="siteOrdersEmpty" style="display:none"><div class="empty-icon">&#x1F310;</div><div class="empty-text">Nenhum pedido do site</div></div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ═══ PAGE: ORCAMENTO ═══ -->
-  <div class="page" id="page-orcamento">
-    <div class="card">
-      <div class="card-title">Gerador de <em>Or&ccedil;amento</em></div>
-      <div class="card-sub">Monte o or&ccedil;amento com itens do cat&aacute;logo e envie pelo WhatsApp.</div>
-      <div class="quote-grid">
-        <div class="quote-form">
-          <div class="form-row"><div class="fld"><label>Cliente</label><input id="q-nome" placeholder="Nome" oninput="updatePreview()"></div><div class="fld"><label>WhatsApp</label><input id="q-tel" placeholder="(47) 9xxxx-xxxx" oninput="updatePreview()"></div></div>
-          <div class="form-row"><div class="fld"><label>Data</label><input id="q-data" type="date" oninput="updatePreview()"></div><div class="fld"><label>Prazo</label><input id="q-prazo" placeholder="Ex: 10 dias" oninput="updatePreview()"></div></div>
-          <div class="fld"><label>Observa&ccedil;&otilde;es</label><textarea id="q-obs" placeholder="Detalhes..." rows="2" oninput="updatePreview()"></textarea></div>
-          <div style="font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:6px">Itens do or&ccedil;amento</div>
-          <div style="margin-bottom:8px"><select id="q-product-select" style="width:100%;padding:8px 12px;border:1.5px solid var(--border);border-radius:8px;font-family:var(--fb);font-size:.82rem;background:var(--cream);color:var(--charcoal)"><option value="">Selecionar do cat&aacute;logo...</option></select></div>
-          <div class="items-list" id="itemsList"></div>
-          <button class="btn-add-item" onclick="addItem()">+ Adicionar item manual</button>
-          <button class="btn-rose" style="width:100%;padding:12px;border-radius:12px;font-size:.88rem;box-shadow:0 4px 16px rgba(212,96,122,.3)" onclick="sendQuoteWpp()">&#x1F4F2; Enviar pelo WhatsApp</button>
-        </div>
-        <div class="quote-preview">
-          <div class="qprev-header"><div class="qprev-brand">Vivi Ateli&ecirc;</div><div class="qprev-tagline">Joinville &ndash; SC &middot; (47) 99264-9535</div></div>
-          <div class="qprev-section"><div class="qprev-label">Cliente</div><div class="qprev-line"><span>Nome</span><span id="pv-nome">&mdash;</span></div><div class="qprev-line"><span>WhatsApp</span><span id="pv-tel">&mdash;</span></div><div class="qprev-line"><span>Data</span><span id="pv-data">&mdash;</span></div><div class="qprev-line"><span>Prazo</span><span id="pv-prazo">&mdash;</span></div></div>
-          <div class="qprev-section"><div class="qprev-label">Itens</div><div id="pv-items"></div></div>
-          <div class="qprev-total"><span class="qprev-total-label">Total</span><span class="qprev-total-val" id="pv-total">R$ 0,00</span></div>
-          <div class="qprev-section" id="pv-obs-wrap" style="display:none;margin-top:10px"><div class="qprev-label">Observa&ccedil;&otilde;es</div><div style="font-size:.8rem;color:var(--muted);line-height:1.5" id="pv-obs"></div></div>
-          <a href="#" id="pv-wpp-btn" class="btn-green" style="display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:11px;border-radius:12px;margin-top:14px;text-decoration:none;font-size:.85rem" target="_blank">&#x1F4AC; Enviar pelo WhatsApp</a>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ═══ PAGE: ANALYTICS ═══ -->
-  <div class="page" id="page-analytics">
-    <div class="stats-row">
-      <div class="stat-card"><div class="stat-icon">&#x1F441;</div><div class="stat-val" id="a-views">0</div><div class="stat-label">Page Views</div></div>
-      <div class="stat-card"><div class="stat-icon">&#x1F4A1;</div><div class="stat-val" id="a-clicks">0</div><div class="stat-label">Cliques Produtos</div></div>
-      <div class="stat-card"><div class="stat-icon">&#x1F6D2;</div><div class="stat-val" id="a-pedidos">0</div><div class="stat-label">Pedidos do Site</div></div>
-      <div class="stat-card"><div class="stat-icon">&#x1F4AC;</div><div class="stat-val" id="a-wpp">0</div><div class="stat-label">Cliques WhatsApp</div></div>
-    </div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px">
-      <div class="card">
-        <div class="card-title">&Uacute;ltimos <em>Eventos</em></div>
-        <div class="card-sub">Atividade recente no site.</div>
-        <div class="event-list" id="eventList">
-          <div class="empty-state"><div class="empty-icon">&#x1F4CA;</div><div class="empty-text">Nenhum evento registrado</div></div>
-        </div>
-      </div>
-      <div class="card">
-        <div class="card-title">Google <em>Analytics</em></div>
-        <div class="card-sub">Cole seu Measurement ID para integrar o GA4.</div>
-        <div class="fld"><label>GA4 Measurement ID</label><input id="gaId" placeholder="G-XXXXXXXXXX" style="font-family:monospace"></div>
-        <p style="font-size:.75rem;color:var(--muted);line-height:1.5;margin-top:8px">Quando o site estiver online, adicione o c&oacute;digo do Google Analytics no HTML do site para acompanhar m&eacute;tricas avan&ccedil;adas em tempo real.</p>
-      </div>
-    </div>
-  </div>
-
 </main>
 </div>
-
-<!-- MODAL: Produto CRUD -->
-<div class="overlay" id="modalProduct" onclick="closeOverlay('modalProduct',event)">
-  <div class="modal">
-    <button class="modal-x" onclick="closeOverlay('modalProduct')">&#x2715;</button>
-    <h3 id="modalProductTitle">Novo <em style="color:var(--rose);font-style:italic">Produto</em></h3>
-    <div class="modal-subtitle">Preencha os dados do produto.</div>
-    <input type="hidden" id="mp-id">
-    <div class="form-row"><div class="fld"><label>Nome</label><input id="mp-nome" placeholder="Nome do produto"></div><div class="fld"><label>Categoria</label><select id="mp-cat"><option value="lacos">La&ccedil;os &amp; Bicos</option><option value="faixas">Faixinhas Beb&ecirc;</option><option value="tiaras">Tiaras &amp; Arcos</option><option value="roupas">Roupas &amp; Fantasias</option></select></div></div>
-    <div class="form-row"><div class="fld"><label>Pre&ccedil;o (R$)</label><input id="mp-preco" type="number" step="0.01" min="0" placeholder="0,00"></div><div class="fld"><label>Emoji / &Iacute;cone</label><input id="mp-emoji" placeholder="&#x1F380;"></div></div>
-    <div class="fld"><label>Foto do Produto</label>
-      <div id="mp-foto-preview" style="display:none;margin-bottom:8px;position:relative;width:120px;height:120px;border-radius:10px;overflow:hidden;border:1px solid var(--border)">
-        <img id="mp-foto-img" style="width:100%;height:100%;object-fit:cover">
-        <button type="button" onclick="removeFoto()" style="position:absolute;top:4px;right:4px;width:22px;height:22px;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;border:none;cursor:pointer;font-size:.7rem;display:flex;align-items:center;justify-content:center">&#x2715;</button>
-      </div>
-      <div style="display:flex;gap:8px;align-items:center">
-        <label style="display:inline-flex;align-items:center;gap:6px;padding:8px 16px;background:var(--rose-bg);color:var(--rose-dk);border:1.5px dashed var(--rose-lt);border-radius:10px;cursor:pointer;font-size:.78rem;font-weight:600;transition:all .2s;margin:0;text-transform:none;letter-spacing:0">
-          &#x1F4F7; Enviar imagem
-          <input type="file" id="mp-foto-file" accept="image/jpeg,image/png,image/webp,image/gif" onchange="handleFileSelect(this)" style="display:none">
-        </label>
-        <span style="font-size:.72rem;color:var(--muted)">ou</span>
-        <input id="mp-foto" placeholder="Cole a URL da imagem" style="flex:1;padding:8px 12px;font-size:.8rem;border:1.5px solid var(--border);border-radius:8px;background:var(--cream);font-family:var(--fb);color:var(--charcoal);outline:none" oninput="previewFromUrl(this.value)">
-      </div>
-      <div id="mp-upload-status" style="font-size:.7rem;color:var(--muted);margin-top:4px;display:none"></div>
-    </div>
-    <div class="fld"><label>Descri&ccedil;&atilde;o</label><textarea id="mp-desc" placeholder="Descri&ccedil;&atilde;o do produto..." rows="2"></textarea></div>
-    <div class="form-row">
-      <div class="fld"><label>Vis&iacute;vel no Site</label><select id="mp-visivel"><option value="true">Sim</option><option value="false">N&atilde;o</option></select></div>
-      <div class="fld"><label>Status</label><select id="mp-status"><option value="ativo">Ativo</option><option value="inativo">Inativo</option></select></div>
-    </div>
-    <button class="btn-rose" style="width:100%;padding:11px;border-radius:12px;font-size:.88rem;margin-top:8px" onclick="saveProduct()">Salvar Produto</button>
-  </div>
-</div>
-
-<!-- MODAL: Confirmar Exclusao -->
-<div class="overlay" id="modalConfirm" onclick="closeOverlay('modalConfirm',event)">
-  <div class="modal" style="max-width:380px;text-align:center">
-    <h3>Confirmar <em style="color:var(--rose);font-style:italic">Exclus&atilde;o</em></h3>
-    <p style="font-size:.85rem;color:var(--muted);margin:14px 0 20px" id="confirmText">Tem certeza?</p>
-    <div style="display:flex;gap:10px;justify-content:center">
-      <button class="btn-outline" onclick="closeOverlay('modalConfirm')">Cancelar</button>
-      <button class="btn-rose" style="background:var(--red)" id="confirmBtn" onclick="">Excluir</button>
-    </div>
-  </div>
-</div>
-
-<!-- MODAL: Nova Encomenda -->
-<div class="overlay" id="modalOrder" onclick="closeOverlay('modalOrder',event)">
-  <div class="modal">
-    <button class="modal-x" onclick="closeOverlay('modalOrder')">&#x2715;</button>
-    <h3>Nova <em style="color:var(--rose);font-style:italic">Encomenda</em></h3>
-    <div class="modal-subtitle">Registre um pedido manualmente.</div>
-    <div class="form-row"><div class="fld"><label>Cliente</label><input id="no-cliente" placeholder="Nome"></div><div class="fld"><label>WhatsApp</label><input id="no-tel" placeholder="(47) 9xxxx-xxxx"></div></div>
-    <div class="fld"><label>Produto / Servi&ccedil;o</label><input id="no-produto" placeholder="Ex: Kit faixinhas beb&ecirc; &ndash; 5 unid."></div>
-    <div class="form-row"><div class="fld"><label>Valor (R$)</label><input id="no-valor" type="number" step="0.01" min="0" placeholder="0,00"></div><div class="fld"><label>Prazo</label><input id="no-prazo" type="date"></div></div>
-    <div class="fld"><label>Observa&ccedil;&otilde;es</label><textarea id="no-obs" placeholder="Cores, tamanhos..." rows="2"></textarea></div>
-    <button class="btn-rose" style="width:100%;padding:11px;border-radius:12px;font-size:.88rem" onclick="saveOrder()">Registrar Encomenda</button>
-  </div>
-</div>
-
 <div class="toast" id="toast"></div>
-
 <script>
 // ══════════════════════════════════════════════════════════════════
 // SUPABASE CONFIG - PREENCHER COM SEUS DADOS
@@ -697,9 +481,7 @@ function renderAll() {
   updateBadges();
 }
 
-// ══════════════════════════════════════════════════════════════════
-// DASHBOARD
-// ══════════════════════════════════════════════════════════════════
+
 function renderDashboard() {
   // Produtos visiveis no site
   var produtosSite = catalogo.filter(p => p.visivel_site && p.status === 'ativo').length;
@@ -753,9 +535,6 @@ function renderDashboard() {
   }
 }
 
-// ══════════════════════════════════════════════════════════════════
-// NAVIGATION
-// ══════════════════════════════════════════════════════════════════
 var titles = {
   painel:['<span>Painel</span> Geral','Dashboard'],
   vitrine:['Vitrine de <span>Produtos</span>','P\u00fablico'],
@@ -789,338 +568,12 @@ function toggleMode() {
   if (!adminMode) {
     var activePage = document.querySelector('.page.active');
     if (activePage && ['page-catalogo','page-encomendas','page-orcamento','page-analytics'].includes(activePage.id)) {
-      goPage('painel');
+      window.location.href="hub.html";
     }
   }
   toast(adminMode ? 'Modo admin ativado' : 'Modo p\u00fablico ativado');
 }
 
-// ══════════════════════════════════════════════════════════════════
-// VITRINE (public view)
-// ══════════════════════════════════════════════════════════════════
-function renderVitrine() {
-  var q = (document.getElementById('vitrineSearch')?.value || '').toLowerCase();
-  var list = catalogo.filter(p => p.visivel_site && p.status === 'ativo' && (curVitrineFilter === 'todos' || p.categoria === curVitrineFilter) && (!q || p.nome.toLowerCase().includes(q)));
-  var grid = document.getElementById('vitrineGrid');
-  if (!list.length) { grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1"><div class="empty-icon">\uD83D\uDD0D</div><div class="empty-text">Nenhum produto</div></div>'; return; }
-  grid.innerHTML = list.map(p => {
-    var img = p.foto_url ? `<img src="${p.foto_url}" alt="${p.nome}">` : (p.emoji || '\uD83C\uDF80');
-    var msg = encodeURIComponent(`Ol\u00e1 Vivi! Quero pedir: *${p.nome}* (${fmtPrice(p.preco)}). Pode me ajudar?`);
-    return `<div class="cat-card"><div class="cat-card-img">${img}</div><div class="cat-card-info"><div class="cat-card-cat">${p.categoria_label || CAT_LABELS[p.categoria] || ''}</div><div class="cat-card-name">${p.nome}</div><div class="cat-card-price">${fmtPrice(p.preco)}</div></div><a href="https://wa.me/${WA}?text=${msg}" target="_blank" class="cat-wpp" onclick="event.stopPropagation()">\uD83D\uDCAC Pedir agora</a></div>`;
-  }).join('');
-}
-function setVitrineFilter(f, btn) { curVitrineFilter = f; document.querySelectorAll('#page-vitrine .btn-outline').forEach(b => b.classList.remove('on')); btn.classList.add('on'); renderVitrine(); }
-
-// ══════════════════════════════════════════════════════════════════
-// CATALOG ADMIN (CRUD)
-// ══════════════════════════════════════════════════════════════════
-function renderCatalogAdmin() {
-  var q = (document.getElementById('catSearch')?.value || '').toLowerCase();
-  var list = catalogo.filter(p => (curCatFilter === 'todos' || p.categoria === curCatFilter) && (!q || p.nome.toLowerCase().includes(q)));
-  var grid = document.getElementById('catAdminGrid');
-  if (!list.length) { grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1"><div class="empty-icon">\uD83D\uDCE6</div><div class="empty-text">Nenhum produto</div></div>'; return; }
-  grid.innerHTML = list.map(p => {
-    var img = p.foto_url ? `<img src="${p.foto_url}" alt="${p.nome}">` : (p.emoji || '\uD83C\uDF80');
-    return `<div class="cat-card" onclick="editProduct(${p.id})">
-      <div class="cat-card-img">${img}
-        <div class="cat-card-badges">
-          ${p.visivel_site ? '<span class="badge badge-site">\u2714 No site</span>' : ''}
-          <span class="badge ${p.status === 'ativo' ? 'badge-ativo' : 'badge-inativo'}">${p.status}</span>
-        </div>
-      </div>
-      <div class="cat-card-info">
-        <div class="cat-card-cat">${p.categoria_label || CAT_LABELS[p.categoria] || ''}</div>
-        <div class="cat-card-name">${p.nome}</div>
-        <div class="cat-card-price">${fmtPrice(p.preco)}</div>
-      </div>
-      <div class="cat-card-actions">
-        <button class="btn-icon" style="background:#fee2e2;color:#b91c1c" onclick="event.stopPropagation();confirmDelete('produto',${p.id},'${p.nome.replace(/'/g,"\\'")}')" title="Excluir">\uD83D\uDDD1</button>
-      </div>
-    </div>`;
-  }).join('');
-}
-function setCatFilter(f, btn) { curCatFilter = f; document.querySelectorAll('#page-catalogo .btn-outline').forEach(b => b.classList.remove('on')); btn.classList.add('on'); renderCatalogAdmin(); }
-
-var _pendingFotoUrl = null; // URL da foto pendente (upload ou URL manual)
-var _pendingFile = null;   // File object pendente para upload
-
-function openProductModal(id) {
-  document.getElementById('mp-id').value = '';
-  document.getElementById('mp-nome').value = '';
-  document.getElementById('mp-cat').value = 'lacos';
-  document.getElementById('mp-preco').value = '';
-  document.getElementById('mp-emoji').value = '\uD83C\uDF80';
-  document.getElementById('mp-foto').value = '';
-  document.getElementById('mp-desc').value = '';
-  document.getElementById('mp-visivel').value = 'true';
-  document.getElementById('mp-status').value = 'ativo';
-  document.getElementById('modalProductTitle').innerHTML = 'Novo <em style="color:var(--rose);font-style:italic">Produto</em>';
-  resetFotoPreview();
-  document.getElementById('modalProduct').classList.add('open');
-}
-function editProduct(id) {
-  var p = catalogo.find(x => x.id === id); if (!p) return;
-  document.getElementById('mp-id').value = p.id;
-  document.getElementById('mp-nome').value = p.nome;
-  document.getElementById('mp-cat').value = p.categoria;
-  document.getElementById('mp-preco').value = p.preco || '';
-  document.getElementById('mp-emoji').value = p.emoji || '';
-  document.getElementById('mp-foto').value = p.foto_url || '';
-  document.getElementById('mp-desc').value = p.descricao || '';
-  document.getElementById('mp-visivel').value = p.visivel_site ? 'true' : 'false';
-  document.getElementById('mp-status').value = p.status || 'ativo';
-  document.getElementById('modalProductTitle').innerHTML = 'Editar <em style="color:var(--rose);font-style:italic">Produto</em>';
-  // Show existing photo preview
-  if (p.foto_url) { showFotoPreview(p.foto_url); _pendingFotoUrl = p.foto_url; }
-  else { resetFotoPreview(); }
-  _pendingFile = null;
-  document.getElementById('modalProduct').classList.add('open');
-}
-
-// ── FOTO UPLOAD HELPERS ──
-function showFotoPreview(url) {
-  document.getElementById('mp-foto-img').src = url;
-  document.getElementById('mp-foto-preview').style.display = 'block';
-}
-function resetFotoPreview() {
-  document.getElementById('mp-foto-preview').style.display = 'none';
-  document.getElementById('mp-foto-img').src = '';
-  document.getElementById('mp-foto-file').value = '';
-  document.getElementById('mp-upload-status').style.display = 'none';
-  _pendingFotoUrl = null;
-  _pendingFile = null;
-}
-function removeFoto() {
-  document.getElementById('mp-foto').value = '';
-  resetFotoPreview();
-}
-function previewFromUrl(url) {
-  if (url && (url.startsWith('http://') || url.startsWith('https://'))) {
-    showFotoPreview(url);
-    _pendingFotoUrl = url;
-    _pendingFile = null;
-  }
-}
-function handleFileSelect(input) {
-  var file = input.files[0];
-  if (!file) return;
-  if (!file.type.startsWith('image/')) { toast('Selecione uma imagem!'); return; }
-  if (file.size > 5 * 1024 * 1024) { toast('Imagem muito grande! Max 5MB'); return; }
-  _pendingFile = file;
-  _pendingFotoUrl = null;
-  document.getElementById('mp-foto').value = '';
-  // Local preview
-  var reader = new FileReader();
-  reader.onload = function(e) { showFotoPreview(e.target.result); };
-  reader.readAsDataURL(file);
-  var status = document.getElementById('mp-upload-status');
-  status.textContent = '\uD83D\uDCCE ' + file.name + ' (' + (file.size / 1024).toFixed(0) + ' KB) \u2014 ser\u00e1 enviada ao salvar';
-  status.style.display = 'block';
-  status.style.color = 'var(--green)';
-}
-
-async function uploadFotoToSupabase(file) {
-  var ext = file.name.split('.').pop().toLowerCase();
-  var fileName = 'produto_' + Date.now() + '.' + ext;
-  var res = await fetch(SB_URL + '/storage/v1/object/vivi-produtos/' + fileName, {
-    method: 'POST',
-    headers: {
-      'apikey': SB_KEY,
-      'Authorization': 'Bearer ' + SB_KEY,
-      'Content-Type': file.type,
-      'x-upsert': 'true'
-    },
-    body: file
-  });
-  if (!res.ok) { var err = await res.text(); throw new Error('Upload falhou: ' + err); }
-  // Return public URL
-  return SB_URL + '/storage/v1/object/public/vivi-produtos/' + fileName;
-}
-
-async function saveProduct() {
-  var id = document.getElementById('mp-id').value;
-  var preco = parseFloat(document.getElementById('mp-preco').value) || null;
-  var cat = document.getElementById('mp-cat').value;
-
-  // Handle image upload
-  var fotoUrl = _pendingFotoUrl || document.getElementById('mp-foto').value.trim() || null;
-  if (_pendingFile) {
-    try {
-      var status = document.getElementById('mp-upload-status');
-      status.textContent = '\u23F3 Enviando imagem...';
-      status.style.color = 'var(--rose)';
-      fotoUrl = await uploadFotoToSupabase(_pendingFile);
-      status.textContent = '\u2705 Imagem enviada!';
-      status.style.color = 'var(--green)';
-    } catch(e) {
-      toast('Erro no upload: ' + e.message);
-      return;
-    }
-  }
-
-  var data = {
-    nome: document.getElementById('mp-nome').value.trim(),
-    categoria: cat,
-    categoria_label: CAT_LABELS[cat] || cat,
-    preco: preco,
-    preco_texto: preco ? fmtPrice(preco) : 'Sob consulta',
-    descricao: document.getElementById('mp-desc').value.trim(),
-    emoji: document.getElementById('mp-emoji').value.trim() || '\uD83C\uDF80',
-    foto_url: fotoUrl,
-    visivel_site: document.getElementById('mp-visivel').value === 'true',
-    status: document.getElementById('mp-status').value
-  };
-  if (!data.nome) { toast('Preencha o nome!'); return; }
-  try {
-    if (id) {
-      await sbFetch('vivi_catalogo', '?id=eq.' + id, { method: 'PATCH', body: data });
-      toast('Produto atualizado!');
-    } else {
-      await sbFetch('vivi_catalogo', '', { method: 'POST', body: data });
-      toast('Produto cadastrado!');
-    }
-    closeOverlay('modalProduct');
-    _pendingFile = null;
-    _pendingFotoUrl = null;
-    catalogo = await sbFetch('vivi_catalogo', '?order=ordem.asc,id.asc');
-    renderAll();
-  } catch(e) { toast('Erro ao salvar: ' + e); }
-}
-
-function confirmDelete(type, id, name) {
-  document.getElementById('confirmText').textContent = `Tem certeza que deseja excluir "${name}"?`;
-  document.getElementById('confirmBtn').onclick = () => executeDelete(type, id);
-  document.getElementById('modalConfirm').classList.add('open');
-}
-async function executeDelete(type, id) {
-  try {
-    var table = type === 'produto' ? 'vivi_catalogo' : type === 'encomenda' ? 'vivi_encomendas' : 'vivi_pedidos_site';
-    await sbFetch(table, '?id=eq.' + id, { method: 'DELETE' });
-    closeOverlay('modalConfirm');
-    toast('Exclu\u00eddo com sucesso!');
-    await loadAll();
-  } catch(e) { toast('Erro ao excluir'); }
-}
-
-// ══════════════════════════════════════════════════════════════════
-// ORDERS - MANUAL
-// ══════════════════════════════════════════════════════════════════
-function statusBadge(s) {
-  var map = {'Pendente':'badge-pend','Em produ\u00e7\u00e3o':'badge-prod','Pronto':'badge-pronto','Entregue':'badge-entg','Novo':'badge-novo','Confirmado':'badge-confirm'};
-  return `<span class="badge ${map[s]||''}">${s}</span>`;
-}
-function nextStatus(s) {
-  var flow = ['Pendente','Em produ\u00e7\u00e3o','Pronto','Entregue'];
-  var i = flow.indexOf(s);
-  return i < flow.length - 1 ? flow[i+1] : null;
-}
-function nextSiteStatus(s) {
-  var flow = ['Novo','Confirmado','Em produ\u00e7\u00e3o','Pronto','Entregue'];
-  var i = flow.indexOf(s);
-  return i < flow.length - 1 ? flow[i+1] : null;
-}
-
-function renderOrders() {
-  var list = encomendas.filter(o => curOrderFilter === 'todos' || o.status === curOrderFilter);
-  var tbody = document.getElementById('ordersBody');
-  var empty = document.getElementById('ordersEmpty');
-  if (!list.length) { tbody.innerHTML = ''; empty.style.display = 'block'; return; }
-  empty.style.display = 'none';
-  tbody.innerHTML = list.map(o => {
-    var next = nextStatus(o.status);
-    return `<tr>
-      <td><strong>#${o.id}</strong></td>
-      <td>${o.cliente}</td>
-      <td style="max-width:180px">${o.produto}${o.obs ? '<br><span style="font-size:.7rem;color:var(--muted)">' + o.obs + '</span>' : ''}</td>
-      <td>${o.valor ? fmtPrice(o.valor) : '\u2014'}</td>
-      <td style="font-size:.78rem">${fmtDate(o.prazo)}</td>
-      <td>${statusBadge(o.status)}</td>
-      <td><div style="display:flex;gap:5px">
-        ${next ? `<button class="btn-outline btn-sm" onclick="advanceOrder(${o.id})">\u2192 ${next}</button>` : ''}
-        <button class="btn-icon btn-sm" style="background:#fee2e2;color:#b91c1c" onclick="confirmDelete('encomenda',${o.id},'${o.produto.replace(/'/g,"\\'")}')">\uD83D\uDDD1</button>
-      </div></td>
-    </tr>`;
-  }).join('');
-}
-function setOFilter(f, btn) { curOrderFilter = f; document.querySelectorAll('#tab-manual .btn-outline').forEach(b => b.classList.remove('on')); btn.classList.add('on'); renderOrders(); }
-
-async function advanceOrder(id) {
-  var o = encomendas.find(x => x.id === id);
-  var next = nextStatus(o.status);
-  if (!next) return;
-  try {
-    await sbFetch('vivi_encomendas', '?id=eq.' + id, { method: 'PATCH', body: { status: next } });
-    o.status = next; renderOrders(); updateStats(); toast('Status: ' + next);
-  } catch(e) { toast('Erro ao atualizar'); }
-}
-
-function openOrderModal() {
-  ['no-cliente','no-tel','no-produto','no-valor','no-prazo','no-obs'].forEach(id => { var el = document.getElementById(id); if (el) el.value = ''; });
-  document.getElementById('modalOrder').classList.add('open');
-}
-async function saveOrder() {
-  var cliente = document.getElementById('no-cliente').value.trim();
-  var produto = document.getElementById('no-produto').value.trim();
-  if (!cliente || !produto) { toast('Preencha cliente e produto!'); return; }
-  var data = { cliente, telefone: document.getElementById('no-tel').value.trim(), produto, valor: parseFloat(document.getElementById('no-valor').value) || 0, prazo: document.getElementById('no-prazo').value || null, status: 'Pendente', obs: document.getElementById('no-obs').value.trim(), origem: 'manual' };
-  try {
-    await sbFetch('vivi_encomendas', '', { method: 'POST', body: data });
-    closeOverlay('modalOrder');
-    encomendas = await sbFetch('vivi_encomendas', '?order=id.desc');
-    renderOrders(); updateStats(); toast('Encomenda registrada!');
-  } catch(e) { toast('Erro ao salvar'); }
-}
-
-// ══════════════════════════════════════════════════════════════════
-// ORDERS - SITE
-// ══════════════════════════════════════════════════════════════════
-function renderSiteOrders() {
-  var list = pedidosSite.filter(o => curSiteFilter === 'todos' || o.status === curSiteFilter);
-  var tbody = document.getElementById('siteOrdersBody');
-  var empty = document.getElementById('siteOrdersEmpty');
-  if (!list.length) { tbody.innerHTML = ''; empty.style.display = 'block'; return; }
-  empty.style.display = 'none';
-  tbody.innerHTML = list.map(o => {
-    var next = nextSiteStatus(o.status);
-    var waMsg = encodeURIComponent(`Ol\u00e1 ${o.cliente}! Seu pedido *${o.produto_nome || 'N/A'}* na Vivi Ateli\u00ea foi ${next === 'Confirmado' ? 'recebido! Vamos confirmar os detalhes' : 'atualizado para: ' + (next || o.status)}. Obrigada!`);
-    var waLink = o.telefone ? `https://wa.me/55${o.telefone.replace(/\D/g,'')}?text=${waMsg}` : '#';
-    return `<tr>
-      <td><strong>#${o.id}</strong></td>
-      <td>${o.cliente}</td>
-      <td style="font-size:.78rem">${o.telefone || '\u2014'}</td>
-      <td>${o.produto_nome || '\u2014'}</td>
-      <td style="font-size:.78rem;max-width:140px;overflow:hidden;text-overflow:ellipsis">${o.mensagem || '\u2014'}</td>
-      <td style="font-size:.75rem">${o.created_at ? new Date(o.created_at).toLocaleDateString('pt-BR') : '\u2014'}</td>
-      <td>${statusBadge(o.status)}</td>
-      <td><div style="display:flex;gap:5px;flex-wrap:wrap">
-        ${next ? `<button class="btn-outline btn-sm" onclick="advanceSiteOrder(${o.id})">\u2192 ${next}</button>` : ''}
-        ${o.telefone ? `<a href="${waLink}" target="_blank" class="btn-green btn-sm" style="text-decoration:none;display:inline-flex;align-items:center;gap:3px;padding:4px 8px;font-size:.68rem;border-radius:6px">\uD83D\uDCAC WPP</a>` : ''}
-        <button class="btn-icon btn-sm" style="background:#fee2e2;color:#b91c1c;width:26px;height:26px" onclick="confirmDelete('pedido_site',${o.id},'Pedido #${o.id}')">\uD83D\uDDD1</button>
-      </div></td>
-    </tr>`;
-  }).join('');
-}
-function setSiteFilter(f, btn) { curSiteFilter = f; document.querySelectorAll('#tab-site .btn-outline').forEach(b => b.classList.remove('on')); btn.classList.add('on'); renderSiteOrders(); }
-function setOrderTab(tab, btn) {
-  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-  document.querySelectorAll('.tab-panel').forEach(t => t.classList.remove('active'));
-  btn.classList.add('active');
-  document.getElementById('tab-' + tab).classList.add('active');
-}
-
-async function advanceSiteOrder(id) {
-  var o = pedidosSite.find(x => x.id === id);
-  var next = nextSiteStatus(o.status);
-  if (!next) return;
-  try {
-    await sbFetch('vivi_pedidos_site', '?id=eq.' + id, { method: 'PATCH', body: { status: next } });
-    o.status = next; renderSiteOrders(); updateStats(); updateBadges(); toast('Status: ' + next);
-  } catch(e) { toast('Erro ao atualizar'); }
-}
-
-// ══════════════════════════════════════════════════════════════════
-// STATS & BADGES
-// ══════════════════════════════════════════════════════════════════
 function updateStats() {
   var total = encomendas.length + pedidosSite.length;
   var novos = pedidosSite.filter(o => o.status === 'Novo').length;
@@ -1140,89 +593,18 @@ function updateBadges() {
   else { badge.style.display = 'none'; tabBadge.style.display = 'none'; }
 }
 
-// ══════════════════════════════════════════════════════════════════
-// QUOTE / ORCAMENTO
-// ══════════════════════════════════════════════════════════════════
-var quoteItems = [];
-
-function updateQuoteSelect() {
-  var sel = document.getElementById('q-product-select');
-  sel.innerHTML = '<option value="">Selecionar do cat\u00e1logo...</option>';
-  catalogo.filter(p => p.status === 'ativo').forEach(p => {
-    sel.innerHTML += `<option value="${p.id}" data-nome="${p.nome}" data-preco="${p.preco || 0}">${p.nome} \u2013 ${fmtPrice(p.preco)}</option>`;
-  });
-  sel.onchange = function() {
-    if (!this.value) return;
-    var opt = this.options[this.selectedIndex];
-    quoteItems.push({ id: Date.now(), desc: opt.dataset.nome, qty: 1, price: parseFloat(opt.dataset.preco) || 0 });
-    renderItems(); updatePreview(); this.value = '';
-  };
-}
-
-function addItem() {
-  quoteItems.push({ id: Date.now(), desc: '', qty: 1, price: 0 });
-  renderItems();
-}
-function removeItem(id) { quoteItems = quoteItems.filter(i => i.id !== id); renderItems(); updatePreview(); }
-function renderItems() {
-  document.getElementById('itemsList').innerHTML = quoteItems.map(item => `
-    <div class="item-row">
-      <input placeholder="Descri\u00e7\u00e3o" value="${item.desc}" oninput="updateItem(${item.id},'desc',this.value)">
-      <input type="number" min="1" value="${item.qty}" placeholder="Qtd" oninput="updateItem(${item.id},'qty',+this.value)">
-      <input type="number" min="0" step="0.01" value="${item.price||''}" placeholder="R$" oninput="updateItem(${item.id},'price',+this.value)">
-      <button class="btn-rm" onclick="removeItem(${item.id})">\u00d7</button>
-    </div>`).join('');
-}
-function updateItem(id, field, val) { var item = quoteItems.find(i => i.id === id); if (item) { item[field] = val; updatePreview(); } }
-
-function updatePreview() {
-  var nome = document.getElementById('q-nome').value || '\u2014';
-  var tel = document.getElementById('q-tel').value || '\u2014';
-  var prazo = document.getElementById('q-prazo').value || '\u2014';
-  var obs = document.getElementById('q-obs').value;
-  var dateVal = document.getElementById('q-data').value;
-  var dataFmt = dateVal ? fmtDate(dateVal) : '\u2014';
-  document.getElementById('pv-nome').textContent = nome;
-  document.getElementById('pv-tel').textContent = tel;
-  document.getElementById('pv-data').textContent = dataFmt;
-  document.getElementById('pv-prazo').textContent = prazo;
-  var total = 0;
-  var pvItems = document.getElementById('pv-items');
-  if (!quoteItems.length) { pvItems.innerHTML = '<div style="font-size:.8rem;color:var(--muted);padding:6px 0">Nenhum item</div>'; }
-  else { pvItems.innerHTML = quoteItems.map(i => { var sub = (i.qty||1)*(i.price||0); total += sub; return `<div class="qprev-line"><span>${i.desc||'Item'} ${i.qty>1?'(x'+i.qty+')':''}</span><span>${fmtPrice(sub)}</span></div>`; }).join(''); }
-  document.getElementById('pv-total').textContent = fmtPrice(total);
-  var obsWrap = document.getElementById('pv-obs-wrap');
-  if (obs) { obsWrap.style.display = 'block'; document.getElementById('pv-obs').textContent = obs; } else { obsWrap.style.display = 'none'; }
-  var lines = [`*Or\u00e7amento \u2013 Vivi Ateli\u00ea*`,'',`\uD83D\uDC64 *Cliente:* ${nome}`,`\uD83D\uDCC5 *Data:* ${dataFmt}`,`\u23F1\uFE0F *Prazo:* ${prazo}`,'','*Itens:*',...quoteItems.map(i => `\u2022 ${i.desc||'Item'} ${i.qty>1?'(x'+i.qty+')':''} \u2013 R$ ${((i.qty||1)*(i.price||0)).toFixed(2).replace('.',',')}`),'',...[`\uD83D\uDCB0 *Total: R$ ${total.toFixed(2).replace('.',',')}*`],obs?`\n\uD83D\uDCDD *Obs:* ${obs}`:''];
-  var msg = encodeURIComponent(lines.join('\n'));
-  var wppLink = tel !== '\u2014' ? `https://wa.me/55${tel.replace(/\D/g,'')}?text=${msg}` : `https://wa.me/${WA}?text=${msg}`;
-  document.getElementById('pv-wpp-btn').href = wppLink;
-}
-function sendQuoteWpp() { window.open(document.getElementById('pv-wpp-btn').href, '_blank'); }
-
-// ══════════════════════════════════════════════════════════════════
-// ANALYTICS
-// ══════════════════════════════════════════════════════════════════
-function renderAnalytics() {
-  var views = analytics.filter(a => a.tipo === 'page_view').length;
-  var clicks = analytics.filter(a => a.tipo === 'produto_click').length;
-  var pedidos = analytics.filter(a => a.tipo === 'pedido_site').length;
-  var wpp = analytics.filter(a => a.tipo === 'whatsapp_click').length;
-  document.getElementById('a-views').textContent = views;
-  document.getElementById('a-clicks').textContent = clicks;
-  document.getElementById('a-pedidos').textContent = pedidos;
-  document.getElementById('a-wpp').textContent = wpp;
-  var eventList = document.getElementById('eventList');
-  if (!analytics.length) { eventList.innerHTML = '<div class="empty-state"><div class="empty-icon">\uD83D\uDCCA</div><div class="empty-text">Nenhum evento registrado</div></div>'; return; }
-  var typeLabels = {page_view:'\uD83D\uDC41 Visualiza\u00e7\u00e3o',produto_click:'\uD83D\uDCA1 Clique',pedido_site:'\uD83D\uDED2 Pedido',whatsapp_click:'\uD83D\uDCAC WhatsApp'};
-  eventList.innerHTML = analytics.slice(0, 20).map(a => `<div class="event-item"><div><span class="event-type">${typeLabels[a.tipo] || a.tipo}</span> ${a.referencia ? '<span style="color:var(--muted);font-size:.75rem;margin-left:6px">' + a.referencia + '</span>' : ''}</div><div style="font-size:.72rem;color:var(--muted)">${a.created_at ? new Date(a.created_at).toLocaleString('pt-BR') : ''}</div></div>`).join('');
-}
-
-// ══════════════════════════════════════════════════════════════════
 // INIT
-// ══════════════════════════════════════════════════════════════════
-document.getElementById('q-data').valueAsDate = new Date();
-loadAll();
-</script>
+async function loadAll(){
+  try{catalogo=await sbFetch("vivi_catalogo","?order=ordem.asc,id.asc");sbConnected=true}catch(e){catalogo=FALLBACK_PRODUCTS;sbConnected=false}
+  try{encomendas=await sbFetch("vivi_encomendas","?order=id.desc")}catch(e){encomendas=[]}
+  try{pedidosSite=await sbFetch("vivi_pedidos_site","?order=id.desc")}catch(e){pedidosSite=[]}
+  try{analytics=await sbFetch("vivi_analytics","?order=id.desc&limit=50")}catch(e){analytics=[]}
+  var cs=document.getElementById("connStatus");
+  if(sbConnected){cs.className="conn-status conn-ok";cs.innerHTML="● Supabase conectado"}
+  else{cs.className="conn-status conn-err";cs.innerHTML="● Offline (fallback)"}
+  renderDashboard();updateBadges();
+}
+function updateBadges(){var novos=pedidosSite.filter(function(o){return o.status==="Novo"}).length;var b=document.getElementById("badgePedidos");if(novos>0){b.style.display="inline";b.textContent=novos}else{b.style.display="none"}}
+loadAll();</script>
 </body>
 </html>
